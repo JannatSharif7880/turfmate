@@ -53,29 +53,21 @@ CREATE TABLE player_position (
 -- ---------------------------------------------------------------------
 
 CREATE TABLE turf (
-    turf_id      INT AUTO_INCREMENT PRIMARY KEY,
-    turf_name    VARCHAR(100) NOT NULL,
-    road         VARCHAR(100),
-    area         VARCHAR(50)  NOT NULL,
-    city         VARCHAR(50)  NOT NULL,
-    advance_pct  DECIMAL(5,2) NOT NULL DEFAULT 25.00,
-    owner_id     INT NOT NULL,
+    turf_id             INT AUTO_INCREMENT PRIMARY KEY,
+    turf_name           VARCHAR(100) NOT NULL,
+    road                VARCHAR(100),
+    area                VARCHAR(50)  NOT NULL,
+    city                VARCHAR(50)  NOT NULL,
+    advance_pct         DECIMAL(5,2) NOT NULL DEFAULT 25.00,
+    photo               VARCHAR(255),                  -- path or link to the turf's main photo
+    has_parking         BOOLEAN NOT NULL DEFAULT FALSE,
+    has_floodlights     BOOLEAN NOT NULL DEFAULT FALSE,
+    has_changing_rooms  BOOLEAN NOT NULL DEFAULT FALSE,
+    has_cafe            BOOLEAN NOT NULL DEFAULT FALSE,
+    has_prayer_room     BOOLEAN NOT NULL DEFAULT FALSE,
+    owner_id            INT NOT NULL,
     CHECK (advance_pct BETWEEN 0 AND 100),
     FOREIGN KEY (owner_id) REFERENCES turf_owner(user_id)
-);
-
-CREATE TABLE turf_photo (
-    turf_id  INT,
-    photo    VARCHAR(255),
-    PRIMARY KEY (turf_id, photo),
-    FOREIGN KEY (turf_id) REFERENCES turf(turf_id) ON DELETE CASCADE
-);
-
-CREATE TABLE turf_facility (
-    turf_id   INT,
-    facility  VARCHAR(50),
-    PRIMARY KEY (turf_id, facility),
-    FOREIGN KEY (turf_id) REFERENCES turf(turf_id) ON DELETE CASCADE
 );
 
 -- weak entity: identified by turf_id + court_no
@@ -217,20 +209,23 @@ CREATE TABLE match_join (
     FOREIGN KEY (match_id)  REFERENCES match_post(match_id) ON DELETE CASCADE
 );
 
--- Reviews (recursive Player M:N Player, roles rater / ratee)
+-- Reviews (Player rates Player in a match: roles rater / ratee)
+-- one review per rater, per ratee, per match
 CREATE TABLE player_review (
     rater_id     INT,
     ratee_id     INT,
+    match_id     INT,
     punctuality  TINYINT NOT NULL,
     teamwork     TINYINT NOT NULL,
     behaviour    TINYINT NOT NULL,
-    PRIMARY KEY (rater_id, ratee_id),
+    PRIMARY KEY (rater_id, ratee_id, match_id),
     CHECK (rater_id <> ratee_id),
     CHECK (punctuality BETWEEN 1 AND 5),
     CHECK (teamwork    BETWEEN 1 AND 5),
     CHECK (behaviour   BETWEEN 1 AND 5),
     FOREIGN KEY (rater_id) REFERENCES player(user_id),
-    FOREIGN KEY (ratee_id) REFERENCES player(user_id)
+    FOREIGN KEY (ratee_id) REFERENCES player(user_id),
+    FOREIGN KEY (match_id) REFERENCES match_post(match_id) ON DELETE CASCADE
 );
 
 -- ---------------------------------------------------------------------
@@ -245,12 +240,16 @@ CREATE TABLE tournament (
     entry_fee      DECIMAL(10,2) NOT NULL DEFAULT 0,
     reg_deadline   DATE NOT NULL,
     max_teams      INT  NOT NULL,
+    min_team_size  INT  NOT NULL,
+    max_team_size  INT  NOT NULL,
     start_date     DATE NOT NULL,
     end_date       DATE NOT NULL,
     organiser_id   INT  NOT NULL,
     CHECK (format IN ('LEAGUE', 'KNOCKOUT')),
     CHECK (entry_fee >= 0),
     CHECK (max_teams >= 2),
+    CHECK (min_team_size >= 1),
+    CHECK (max_team_size >= min_team_size),
     CHECK (end_date >= start_date),
     CHECK (reg_deadline <= start_date),
     FOREIGN KEY (organiser_id) REFERENCES organiser(user_id)

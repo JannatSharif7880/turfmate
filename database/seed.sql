@@ -43,20 +43,11 @@ INSERT INTO player_position (player_id, position) VALUES
 (10, 'Midfielder'), (11, 'Striker'), (14, 'Winger');
 
 -- ---------- turfs and courts ----------
-INSERT INTO turf (turf_id, turf_name, road, area, city, advance_pct, owner_id) VALUES
-(1, 'Kick-Off Arena',     'Road 27',          'Dhanmondi', 'Dhaka', 25.00, 11),
-(2, 'Green Field Sports', 'Section 10, Road 3', 'Mirpur',  'Dhaka', 25.00, 11),
-(3, 'Uttara Turf Club',   'Sector 7, Road 12',  'Uttara',  'Dhaka', 30.00, 12);
-
-INSERT INTO turf_photo (turf_id, photo) VALUES
-(1, 'photos/kickoff_front.jpg'), (1, 'photos/kickoff_night.jpg'),
-(2, 'photos/greenfield_main.jpg'),
-(3, 'photos/uttara_court1.jpg'), (3, 'photos/uttara_court2.jpg');
-
-INSERT INTO turf_facility (turf_id, facility) VALUES
-(1, 'Floodlights'), (1, 'Changing rooms'), (1, 'Parking'),
-(2, 'Floodlights'), (2, 'Cafe'),
-(3, 'Floodlights'), (3, 'Changing rooms'), (3, 'Parking'), (3, 'Prayer room');
+INSERT INTO turf (turf_id, turf_name, road, area, city, advance_pct, photo,
+                  has_parking, has_floodlights, has_changing_rooms, has_cafe, has_prayer_room, owner_id) VALUES
+(1, 'Kick-Off Arena',     'Road 27',            'Dhanmondi', 'Dhaka', 25.00, 'photos/kickoff_arena.jpg',    TRUE,  TRUE, TRUE,  FALSE, FALSE, 11),
+(2, 'Green Field Sports', 'Section 10, Road 3', 'Mirpur',    'Dhaka', 25.00, 'photos/green_field.jpg',      FALSE, TRUE, FALSE, TRUE,  FALSE, 11),
+(3, 'Uttara Turf Club',   'Sector 7, Road 12',  'Uttara',    'Dhaka', 30.00, 'photos/uttara_turf_club.jpg', TRUE,  TRUE, TRUE,  FALSE, TRUE,  12);
 
 INSERT INTO court (turf_id, court_no, sport, capacity) VALUES
 (1, 1, 'Football', 10),
@@ -141,17 +132,17 @@ INSERT INTO match_join (player_id, match_id, req_status, requested_at, attended)
 (8,  2, 'PENDING',    '2026-12-05 09:10:00', NULL);
 
 -- reviews between people who played match 1 together (host 1 with 5, 6, 8)
-INSERT INTO player_review (rater_id, ratee_id, punctuality, teamwork, behaviour) VALUES
-(1, 5, 5, 5, 4),
-(1, 8, 1, 3, 3),
-(5, 1, 5, 4, 5),
-(6, 1, 4, 5, 5),
-(5, 6, 4, 4, 4);
+INSERT INTO player_review (rater_id, ratee_id, match_id, punctuality, teamwork, behaviour) VALUES
+(1, 5, 1, 5, 5, 4),
+(1, 8, 1, 1, 3, 3),
+(5, 1, 1, 5, 4, 5),
+(6, 1, 1, 4, 5, 5),
+(5, 6, 1, 4, 4, 4);
 
 -- ---------- tournaments ----------
-INSERT INTO tournament (tournament_id, t_name, format, sport, entry_fee, reg_deadline, max_teams, start_date, end_date, organiser_id) VALUES
-(1, 'Winter Futsal Cup 2026', 'LEAGUE',   'Football', 3000, '2026-11-25', 6, '2026-12-01', '2026-12-20', 13),
-(2, 'New Year Knockout',      'KNOCKOUT', 'Football', 2000, '2026-12-25', 8, '2027-01-02', '2027-01-03', 14);
+INSERT INTO tournament (tournament_id, t_name, format, sport, entry_fee, reg_deadline, max_teams, min_team_size, max_team_size, start_date, end_date, organiser_id) VALUES
+(1, 'Winter Futsal Cup 2026', 'LEAGUE',   'Football', 3000, '2026-11-25', 6, 3, 8,  '2026-12-01', '2026-12-20', 13),
+(2, 'New Year Knockout',      'KNOCKOUT', 'Football', 2000, '2026-12-25', 8, 3, 10, '2027-01-02', '2027-01-03', 14);
 
 INSERT INTO registration (team_id, tournament_id, reg_status, reg_date, fee_paid) VALUES
 (1, 1, 'APPROVED', '2026-11-18', TRUE),
