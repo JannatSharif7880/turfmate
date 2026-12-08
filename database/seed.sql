@@ -8,20 +8,20 @@ USE turfmate;
 
 -- ---------- users and roles ----------
 INSERT INTO user (user_id, first_name, last_name, email, phone, password_hash) VALUES
-(1,  'Rahim',   'Ahmed',     'rahim@example.com',   '01711000001', '$2b$12$kwH/wgyCJOkK0V6bas9Q8utdCaARrK5u29JJwADT8KP3LXw8v7V8K'),
-(2,  'Karim',   'Hossain',   'karim@example.com',   '01711000002', '$2b$12$dwRBAZPkXNCtSRW2ybR4luUGE2L0/8OY00PRZlaJgq2IVO0ae0CD.'),
-(3,  'Nadia',   'Islam',     'nadia@example.com',   '01711000003', '$2b$12$lSUSRQEGXEUuRvuB0VXyWOJ3XVcw9y50Mk/wNrLsTEUWr4SwuN6EW'),
-(4,  'Tanvir',  'Rahman',    'tanvir@example.com',  '01711000004', '$2b$12$ND70B/TBR5Ks9fRIsYwTRueXSRmqvUWz0Q4tyt0aBId2BCNgwH.96'),
-(5,  'Sadia',   'Akter',     'sadia@example.com',   '01711000005', '$2b$12$LY.oIcMp8LevGbFZ4Ie/muUgMqIfuGpdXUqSP8y0YaPrXrlS4RG2O'),
-(6,  'Fahim',   'Chowdhury', 'fahim@example.com',   '01711000006', '$2b$12$vJSQfKu7/UdIkR2rYwffsejkm4.s0ytCY8uvbFnkfEgzDOFJl485q'),
-(7,  'Arif',    'Hasan',     'arif@example.com',    '01711000007', '$2b$12$FXyQF9Q4.7KD8F57haTl/efk4UX90u9yniKuezLagyiy/GGuXcR1e'),
-(8,  'Imran',   'Kabir',     'imran@example.com',   '01711000008', '$2b$12$C8oE.TeuJ.KRYAF7Q.4lme0mB31aNy4JVc6wnMdLQz8yYkR4Kp9Eq'),
-(9,  'Rafiq',   'Uddin',     'rafiq@example.com',   '01711000009', '$2b$12$rW1qL/iihNVYQNMylk3cYezANXDXvFsn3QL6P21aTop68RO1yt1g6'),
-(10, 'Sabbir',  'Khan',      'sabbir@example.com',  '01711000010', '$2b$12$rXihTYWyOC4Slx3nW1j6TulQjPyfEfxtPm/0mLVW2LDvLyGuhNYNC'),
-(11, 'Mahmud',  'Alam',      'mahmud@example.com',  '01711000011', '$2b$12$e4KanXB6bpiQHutBN/88gOx.Y3cr/tlBBlQntp7y3/Ou8dXAnBcOq'),
-(12, 'Farhana', 'Begum',     'farhana@example.com', '01711000012', '$2b$12$kbRSxI2dIX4E4D5Wa1hyReFb6KFvRViDvBguU7aJHT9axZ0NZneBK'),
-(13, 'Jamal',   'Sikder',    'jamal@example.com',   '01711000013', '$2b$12$UW16F/xVfTCt.dXV2qtaFOHS9gnCdtUS3YQHu8RMlkiHPH14kjRCG'),
-(14, 'Nusrat',  'Jahan',     'nusrat@example.com',  '01711000014', '$2b$12$Vwd4TuWnGSjSKt.UcmHG/uvmf6yhUdZBdUDO1QEK4SEQsx9UySJM2');
+(1,  'Rahim',   'Ahmed',     'rahim@example.com',   '01711000001', '$2y$12$kwH/wgyCJOkK0V6bas9Q8utdCaARrK5u29JJwADT8KP3LXw8v7V8K'),
+(2,  'Karim',   'Hossain',   'karim@example.com',   '01711000002', '$2y$12$dwRBAZPkXNCtSRW2ybR4luUGE2L0/8OY00PRZlaJgq2IVO0ae0CD.'),
+(3,  'Nadia',   'Islam',     'nadia@example.com',   '01711000003', '$2y$12$lSUSRQEGXEUuRvuB0VXyWOJ3XVcw9y50Mk/wNrLsTEUWr4SwuN6EW'),
+(4,  'Tanvir',  'Rahman',    'tanvir@example.com',  '01711000004', '$2y$12$ND70B/TBR5Ks9fRIsYwTRueXSRmqvUWz0Q4tyt0aBId2BCNgwH.96'),
+(5,  'Sadia',   'Akter',     'sadia@example.com',   '01711000005', '$2y$12$LY.oIcMp8LevGbFZ4Ie/muUgMqIfuGpdXUqSP8y0YaPrXrlS4RG2O'),
+(6,  'Fahim',   'Chowdhury', 'fahim@example.com',   '01711000006', '$2y$12$vJSQfKu7/UdIkR2rYwffsejkm4.s0ytCY8uvbFnkfEgzDOFJl485q'),
+(7,  'Arif',    'Hasan',     'arif@example.com',    '01711000007', '$2y$12$FXyQF9Q4.7KD8F57haTl/efk4UX90u9yniKuezLagyiy/GGuXcR1e'),
+(8,  'Imran',   'Kabir',     'imran@example.com',   '01711000008', '$2y$12$C8oE.TeuJ.KRYAF7Q.4lme0mB31aNy4JVc6wnMdLQz8yYkR4Kp9Eq'),
+(9,  'Rafiq',   'Uddin',     'rafiq@example.com',   '01711000009', '$2y$12$rW1qL/iihNVYQNMylk3cYezANXDXvFsn3QL6P21aTop68RO1yt1g6'),
+(10, 'Sabbir',  'Khan',      'sabbir@example.com',  '01711000010', '$2y$12$rXihTYWyOC4Slx3nW1j6TulQjPyfEfxtPm/0mLVW2LDvLyGuhNYNC'),
+(11, 'Mahmud',  'Alam',      'mahmud@example.com',  '01711000011', '$2y$12$e4KanXB6bpiQHutBN/88gOx.Y3cr/tlBBlQntp7y3/Ou8dXAnBcOq'),
+(12, 'Farhana', 'Begum',     'farhana@example.com', '01711000012', '$2y$12$kbRSxI2dIX4E4D5Wa1hyReFb6KFvRViDvBguU7aJHT9axZ0NZneBK'),
+(13, 'Jamal',   'Sikder',    'jamal@example.com',   '01711000013', '$2y$12$UW16F/xVfTCt.dXV2qtaFOHS9gnCdtUS3YQHu8RMlkiHPH14kjRCG'),
+(14, 'Nusrat',  'Jahan',     'nusrat@example.com',  '01711000014', '$2y$12$Vwd4TuWnGSjSKt.UcmHG/uvmf6yhUdZBdUDO1QEK4SEQsx9UySJM2');
 
 -- overlapping roles: Mahmud (11) is an owner and a player; Nusrat (14) is an organiser and a player
 INSERT INTO player (user_id, skill_level) VALUES
