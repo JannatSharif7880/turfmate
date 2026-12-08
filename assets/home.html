@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TurfMate: book a turf in Dhaka</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="navbar-brand" href="home.html">TurfMate</a>
+        <ul class="navbar-links">
+            <li><a href="#" class="active">Find a turf</a></li>
+            <li><a href="#">Open matches</a></li>
+            <li><a href="#">Tournaments</a></li>
+            <li><a href="#">My bookings</a></li>
+        </ul>
+        <div class="navbar-user">
+            <span class="avatar">RA</span>
+            <span>Rahim</span>
+            <a class="btn btn-secondary btn-sm" href="#">Log out</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <section class="page-hero has-search">
+        <div class="container">
+            <h1>Your next game starts with a free court</h1>
+            <p>See which turfs in Dhaka are free tonight, book a court for the exact time you want, and fill your team from open matches.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <form class="hero-search">
+            <div class="form-group">
+                <label for="area">Area</label>
+                <select id="area"><option>Anywhere in Dhaka</option><option>Dhanmondi</option><option>Mirpur</option><option>Uttara</option></select>
+            </div>
+            <div class="form-group">
+                <label for="day">Date</label>
+                <input type="date" id="day" value="2026-12-12">
+            </div>
+            <div class="form-group">
+                <label for="window">Time</label>
+                <select id="window"><option>7 to 9 PM</option><option>5 to 7 PM</option><option>9 to 11 PM</option><option>Any time</option></select>
+            </div>
+            <button class="btn btn-accent" type="button">Find free courts</button>
+        </form>
+
+        <!-- free turfs -->
+        <section class="section">
+            <div class="section-title">
+                <h2>Free on Saturday, 7 to 9 PM</h2>
+                <a href="#">See all 3 turfs</a>
+            </div>
+            <div class="grid grid-3">
+                <article class="card">
+                    <img class="card-img" src="img/turf-night.svg" alt="Kick-Off Arena football pitch under floodlights">
+                    <div class="card-body">
+                        <h3 class="card-title">Kick-Off Arena</h3>
+                        <div class="card-meta">Road 27, Dhanmondi &nbsp; <span class="stars">★★★★★</span> 4.5</div>
+                        <span class="chip">Floodlights</span><span class="chip">Parking</span><span class="chip">Changing rooms</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">2,200 <small>BDT per hour</small></span>
+                        <a class="btn btn-primary btn-sm" href="#">Book</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img class="card-img" src="img/turf-day.svg" alt="Green Field Sports football pitch">
+                    <div class="card-body">
+                        <h3 class="card-title">Green Field Sports</h3>
+                        <div class="card-meta">Section 10, Mirpur &nbsp; <span class="stars">★★★★☆</span> 4.0</div>
+                        <span class="chip">Floodlights</span><span class="chip">Cafe</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">2,100 <small>BDT per hour</small></span>
+                        <a class="btn btn-primary btn-sm" href="#">Book</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img class="card-img" src="img/turf-nets.svg" alt="Uttara Turf Club courts seen from above">
+                    <div class="card-body">
+                        <h3 class="card-title">Uttara Turf Club</h3>
+                        <div class="card-meta">Sector 7, Uttara &nbsp; <span class="stars">★★★★★</span> 4.5</div>
+                        <span class="chip">Floodlights</span><span class="chip">Parking</span><span class="chip">Prayer room</span>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">1,800 <small>BDT per hour</small></span>
+                        <a class="btn btn-primary btn-sm" href="#">Book</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- open matches -->
+        <section class="section">
+            <div class="section-title">
+                <h2>Games looking for players</h2>
+                <a href="#">All open matches</a>
+            </div>
+            <div class="list">
+                <div class="list-item">
+                    <div class="date-tile"><span>Sat</span><strong>12</strong><span>Dec</span></div>
+                    <div class="list-main">
+                        <div class="list-title">Kick-Off Arena, Court 1, 8 to 9 PM</div>
+                        <div class="list-meta">Hosted by Dhanmondi Dynamos. Any skill level.</div>
+                    </div>
+                    <div class="list-side">
+                        <span class="badge badge-open">2 places left</span>
+                        <span class="price">220 <small>BDT</small></span>
+                        <a class="btn btn-outline btn-sm" href="#">Ask to join</a>
+                    </div>
+                </div>
+                <div class="list-item">
+                    <div class="date-tile"><span>Sun</span><strong>13</strong><span>Dec</span></div>
+                    <div class="list-main">
+                        <div class="list-title">Green Field Sports, Court 1, 7 to 8:30 PM</div>
+                        <div class="list-meta">Hosted by Tanvir. Intermediate players, reliability 60 or above.</div>
+                    </div>
+                    <div class="list-side">
+                        <span class="badge badge-open">3 places left</span>
+                        <span class="price">190 <small>BDT</small></span>
+                        <a class="btn btn-outline btn-sm" href="#">Ask to join</a>
+                    </div>
+                </div>
+                <div class="list-item">
+                    <div class="date-tile"><span>Tue</span><strong>15</strong><span>Dec</span></div>
+                    <div class="list-main">
+                        <div class="list-title">Uttara Turf Club, Court 1, 9 to 10 PM</div>
+                        <div class="list-meta">Hosted by Arif. Advanced players.</div>
+                    </div>
+                    <div class="list-side">
+                        <span class="badge badge-full">Full, waitlist open</span>
+                        <span class="price">180 <small>BDT</small></span>
+                        <a class="btn btn-secondary btn-sm" href="#">Join waitlist</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- tournaments band -->
+    <section class="band band-dark">
+        <div class="container">
+            <div class="grid grid-2">
+                <div>
+                    <h2>Winter Futsal Cup 2026</h2>
+                    <p>Four Dhaka teams, one league, every match played on a booked court at Uttara Turf Club. Round 3 kicks off on Tuesday.</p>
+                    <div class="flex mt-4">
+                        <a class="btn btn-accent" href="#">Follow the league</a>
+                        <a class="btn btn-light" href="#">Register a team</a>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead><tr><th>#</th><th>Team</th><th class="num">P</th><th class="num">GD</th><th class="num">Pts</th></tr></thead>
+                        <tbody>
+                            <tr class="top-rank"><td class="rank">1</td><td>Uttara United</td><td class="num">2</td><td class="num">+1</td><td class="num">4</td></tr>
+                            <tr><td class="rank">2</td><td>Dhanmondi Dynamos</td><td class="num">2</td><td class="num">+1</td><td class="num">3</td></tr>
+                            <tr><td class="rank">3</td><td>Mirpur Mavericks</td><td class="num">2</td><td class="num">0</td><td class="num">3</td></tr>
+                            <tr><td class="rank">4</td><td>Gulshan Gladiators</td><td class="num">2</td><td class="num">-2</td><td class="num">1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="section">
+            <div class="grid grid-3">
+                <div class="stat"><div class="stat-label">Turfs on TurfMate</div><div class="stat-value">3</div></div>
+                <div class="stat"><div class="stat-label">Courts you can book</div><div class="stat-value">5</div></div>
+                <div class="stat stat-dark"><div class="stat-label">Your reliability</div><div class="stat-value">97<small>/ 100</small></div></div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">TurfMate</div>
+                <p>Book turfs, find players and run tournaments in Dhaka.</p>
+            </div>
+            <div>
+                <h4>Players</h4>
+                <ul><li><a href="#">Find a turf</a></li><li><a href="#">Open matches</a></li><li><a href="#">My bookings</a></li></ul>
+            </div>
+            <div>
+                <h4>Turf owners</h4>
+                <ul><li><a href="#">My turfs</a></li><li><a href="#">Pricing</a></li><li><a href="#">Dashboard</a></li></ul>
+            </div>
+            <div>
+                <h4>Organisers</h4>
+                <ul><li><a href="#">Create a tournament</a></li><li><a href="#">Fixtures</a></li><li><a href="#">Standings</a></li></ul>
+            </div>
+        </div>
+        <div class="footer-bottom">TurfMate, database course project</div>
+    </div>
+</footer>
+
+</body>
+</html>

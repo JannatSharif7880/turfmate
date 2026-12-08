@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360"><defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE68A" stop-opacity="0.55"/><stop offset="1" stop-color="#FFE68A" stop-opacity="0"/></radialGradient>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07140D" stop-opacity="0.15"/><stop offset="1" stop-color="#07140D" stop-opacity="0.45"/></linearGradient></defs><rect width="640" height="360" fill="#1C5A3A"/><rect x="0" y="0" width="40" height="360" fill="#226643"/><rect x="80" y="0" width="40" height="360" fill="#226643"/><rect x="160" y="0" width="40" height="360" fill="#226643"/><rect x="240" y="0" width="40" height="360" fill="#226643"/><rect x="320" y="0" width="40" height="360" fill="#226643"/><rect x="400" y="0" width="40" height="360" fill="#226643"/><rect x="480" y="0" width="40" height="360" fill="#226643"/><rect x="560" y="0" width="40" height="360" fill="#226643"/>
+  <g fill="none" stroke="#fff" stroke-opacity="0.85" stroke-width="3">
+    <rect x="60" y="40" width="520" height="280" rx="2"/>
+    <line x1="320" y1="40" x2="320" y2="320"/>
+    <circle cx="320" cy="180" r="52"/>
+    <rect x="60" y="110" width="78" height="140"/>
+    <rect x="502" y="110" width="78" height="140"/>
+    <rect x="60" y="148" width="28" height="64"/>
+    <rect x="552" y="148" width="28" height="64"/>
+    <path d="M138 152 A40 40 0 0 1 138 208"/>
+    <path d="M502 152 A40 40 0 0 0 502 208"/>
+  </g>
+  <circle cx="320" cy="180" r="4" fill="#fff"/>
+  <rect x="48" y="160" width="12" height="40" fill="none" stroke="#fff" stroke-width="3"/>
+  <rect x="580" y="160" width="12" height="40" fill="none" stroke="#fff" stroke-width="3"/><rect width="640" height="360" fill="url(#v)"/><circle cx="14" cy="14" r="190" fill="url(#g)"/><circle cx="14" cy="14" r="7" fill="#FFF6C8"/><circle cx="626" cy="14" r="190" fill="url(#g)"/><circle cx="626" cy="14" r="7" fill="#FFF6C8"/><circle cx="14" cy="346" r="190" fill="url(#g)"/><circle cx="14" cy="346" r="7" fill="#FFF6C8"/><circle cx="626" cy="346" r="190" fill="url(#g)"/><circle cx="626" cy="346" r="7" fill="#FFF6C8"/></svg>

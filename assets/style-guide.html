@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TurfMate style guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* only for this guide page: shows the class names under each example */
+        .code { font-family: Consolas, "Courier New", monospace; font-size: 0.8rem; color: var(--ink-soft);
+                background: #E9EEEA; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+        .classes { margin-top: var(--space-3); display: flex; flex-wrap: wrap; gap: 6px; }
+        .swatch { height: 64px; border-radius: var(--r); border: 1px solid var(--line); }
+    </style>
+</head>
+<body>
+
+<!-- ============ NAVBAR (copy into every page) ============ -->
+<nav class="navbar">
+    <div class="container">
+        <a class="navbar-brand" href="#">TurfMate</a>
+        <ul class="navbar-links">
+            <li><a href="#" class="active">Find a turf</a></li>
+            <li><a href="#">Open matches</a></li>
+            <li><a href="#">Tournaments</a></li>
+            <li><a href="#">My bookings</a></li>
+        </ul>
+        <div class="navbar-user">
+            <span class="avatar">RA</span>
+            <span>Rahim</span>
+            <a class="btn btn-secondary btn-sm" href="#">Log out</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+    <!-- ============ PAGE HERO (top of main pages) ============ -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Find a pitch for tonight</h1>
+            <p>Search turfs across Dhaka, see which courts are free, and book in a few taps.</p>
+            <a class="btn btn-accent" href="#">Book a court</a>
+        </div>
+    </section>
+
+<div class="container">
+
+    <!-- ============ PAGE HEADER (inner pages) ============ -->
+    <div class="page-header">
+        <div>
+            <h1>Style guide</h1>
+            <p>Every shared class with its name. Copy from here when you build your pages.</p>
+        </div>
+        <a class="btn btn-primary" href="#">Save changes</a>
+    </div>
+    <div class="classes mb-6"><span class="code">navbar</span><span class="code">avatar</span><span class="code">page-hero</span><span class="code">page-hero has-search</span> + <span class="code">hero-search</span><span class="code">page-header</span><span class="code">section</span><span class="code">section-title</span><span class="code">band band-dark</span><span class="code">band band-tint</span><span class="code">list</span><span class="code">list-item</span><span class="code">date-tile</span><span class="code">footer-grid</span></div>
+    <div class="alert alert-info">See <a href="home.html">home.html</a> for a full example page that uses all of these together.</div>
+
+    <!-- ============ COLOURS ============ -->
+    <section class="section">
+        <h2>Colours</h2>
+        <div class="grid grid-4">
+            <div><div class="swatch" style="background:var(--turf)"></div><div class="classes"><span class="code">--turf</span></div></div>
+            <div><div class="swatch" style="background:var(--turf-deep)"></div><div class="classes"><span class="code">--turf-deep</span></div></div>
+            <div><div class="swatch" style="background:var(--floodlight)"></div><div class="classes"><span class="code">--floodlight</span></div></div>
+            <div><div class="swatch" style="background:var(--turf-tint)"></div><div class="classes"><span class="code">--turf-tint</span></div></div>
+        </div>
+    </section>
+
+    <!-- ============ BUTTONS ============ -->
+    <section class="section">
+        <h2>Buttons</h2>
+        <p class="text-muted">Use <strong>btn-accent</strong> once per page, for the main action. Everything else is primary, secondary or outline.</p>
+        <div class="flex">
+            <button class="btn btn-accent">Book now</button>
+            <button class="btn btn-primary">Save turf</button>
+            <button class="btn btn-secondary">Cancel</button>
+            <button class="btn btn-outline">View details</button>
+            <button class="btn btn-danger">Delete turf</button>
+            <button class="btn btn-primary btn-sm">Small</button>
+            <button class="btn btn-primary" disabled>Not available</button>
+        </div>
+        <div class="classes"><span class="code">btn btn-accent</span><span class="code">btn btn-primary</span><span class="code">btn btn-secondary</span><span class="code">btn btn-outline</span><span class="code">btn btn-danger</span><span class="code">btn-light</span><span class="code">btn-sm</span><span class="code">btn-block</span></div>
+    </section>
+
+    <!-- ============ BADGES ============ -->
+    <section class="section">
+        <h2>Status badges</h2>
+        <p class="text-muted">Write <span class="code">badge badge-</span> plus the status in lowercase. Status CONFIRMED becomes <span class="code">badge badge-confirmed</span>.</p>
+        <div class="flex">
+            <span class="badge badge-held">Held</span>
+            <span class="badge badge-confirmed">Confirmed</span>
+            <span class="badge badge-completed">Completed</span>
+            <span class="badge badge-cancelled">Cancelled</span>
+            <span class="badge badge-expired">Expired</span>
+            <span class="badge badge-open">Open</span>
+            <span class="badge badge-full">Full</span>
+            <span class="badge badge-pending">Pending</span>
+            <span class="badge badge-accepted">Accepted</span>
+            <span class="badge badge-waitlisted">Waitlisted</span>
+            <span class="badge badge-rejected">Rejected</span>
+            <span class="badge badge-withdrawn">Withdrawn</span>
+            <span class="badge badge-approved">Approved</span>
+        </div>
+    </section>
+
+    <!-- ============ ALERTS ============ -->
+    <section class="section">
+        <h2>Messages</h2>
+        <div class="alert alert-success">Booking confirmed for Friday, 8:00 to 9:00 PM on Court 1.</div>
+        <div class="alert alert-error">Court 1 is already booked from 8:30 PM. Pick another time or court.</div>
+        <div class="alert alert-warning">Pay the advance within 2 minutes to keep this slot.</div>
+        <div class="alert alert-info">Registration for the New Year Knockout closes on 25 December.</div>
+        <div class="classes"><span class="code">alert alert-success</span><span class="code">alert alert-error</span><span class="code">alert alert-warning</span><span class="code">alert alert-info</span></div>
+    </section>
+
+    <!-- ============ FILTER BAR + CARDS ============ -->
+    <section class="section">
+        <div class="section-title"><h2>Filter bar and cards</h2><a href="#">See all turfs</a></div>
+        <form class="filter-bar">
+            <div class="form-group">
+                <label for="area">Area</label>
+                <select id="area"><option>Any area</option><option>Dhanmondi</option><option>Mirpur</option><option>Uttara</option></select>
+            </div>
+            <div class="form-group">
+                <label for="sport">Sport</label>
+                <select id="sport"><option>Any sport</option><option>Football</option><option>Cricket</option></select>
+            </div>
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date">
+            </div>
+            <button class="btn btn-primary" type="button">Search</button>
+        </form>
+
+        <div class="grid grid-3">
+            <article class="card">
+                <img class="card-img" src="img/turf-day.svg" alt="">
+                <div class="card-body">
+                    <h3 class="card-title">Kick-Off Arena</h3>
+                    <div class="card-meta">Dhanmondi, Dhaka &nbsp; <span class="stars">★★★★★</span> 4.5</div>
+                    <span class="chip">Parking</span><span class="chip">Floodlights</span><span class="chip">Changing rooms</span>
+                </div>
+                <div class="card-footer">
+                    <span class="price">1,400 <small>BDT per hour</small></span>
+                    <a class="btn btn-primary btn-sm" href="#">View courts</a>
+                </div>
+            </article>
+            <article class="card">
+                <img class="card-img" src="img/turf-night.svg" alt="">
+                <div class="card-body">
+                    <h3 class="card-title">Friday, 8 PM</h3>
+                    <div class="card-meta">Kick-Off Arena, Court 1. Intermediate players.</div>
+                    <div class="flex"><span class="badge badge-open">Open</span><span>2 places left</span></div>
+                </div>
+                <div class="card-footer">
+                    <span class="price">220 <small>BDT each</small></span>
+                    <a class="btn btn-outline btn-sm" href="#">Request to join</a>
+                </div>
+            </article>
+            <article class="card">
+                <img class="card-img" src="img/turf-tournament.svg" alt="">
+                <div class="card-body">
+                    <h3 class="card-title">Winter Futsal Cup 2026</h3>
+                    <div class="card-meta">League, 1 to 20 December</div>
+                    <div class="flex"><span class="badge badge-approved">Registered</span><span>2 places left</span></div>
+                </div>
+                <div class="card-footer">
+                    <span class="price">3,000 <small>BDT entry</small></span>
+                    <a class="btn btn-primary btn-sm" href="#">Details</a>
+                </div>
+            </article>
+        </div>
+        <div class="classes"><span class="code">filter-bar</span><span class="code">grid grid-3</span><span class="code">card</span><span class="code">card-img</span><span class="code">card-body</span><span class="code">card-title</span><span class="code">card-meta</span><span class="code">card-footer</span><span class="code">chip</span><span class="code">price</span><span class="code">stars</span></div>
+    </section>
+
+    <!-- ============ LEAGUE TABLE ============ -->
+    <section class="section">
+        <h2>Table</h2>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr><th>#</th><th>Team</th><th class="num">Played</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">GD</th><th class="num">Points</th><th class="actions"></th></tr>
+                </thead>
+                <tbody>
+                    <tr class="top-rank"><td class="rank">1</td><td>Uttara United</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">+1</td><td class="num">4</td><td class="actions"><a class="btn btn-secondary btn-sm" href="#">View</a></td></tr>
+                    <tr><td class="rank">2</td><td>Dhanmondi Dynamos</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">+1</td><td class="num">3</td><td class="actions"><a class="btn btn-secondary btn-sm" href="#">View</a></td></tr>
+                    <tr><td class="rank">3</td><td>Mirpur Mavericks</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">3</td><td class="actions"><a class="btn btn-secondary btn-sm" href="#">View</a></td></tr>
+                    <tr><td class="rank">4</td><td>Gulshan Gladiators</td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">-2</td><td class="num">1</td><td class="actions"><a class="btn btn-secondary btn-sm" href="#">View</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="classes"><span class="code">table-wrap</span><span class="code">table</span><span class="code">rank</span><span class="code">num</span><span class="code">actions</span><span class="code">top-rank</span></div>
+    </section>
+
+    <!-- ============ FORM ============ -->
+    <section class="section">
+        <h2>Form</h2>
+        <form class="form">
+            <div class="form-group">
+                <label for="tname" class="required">Turf name</label>
+                <input type="text" id="tname" placeholder="For example, Kick-Off Arena">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="tarea" class="required">Area</label>
+                    <input type="text" id="tarea" class="is-invalid">
+                    <div class="field-error">Enter the area, for example Dhanmondi.</div>
+                </div>
+                <div class="form-group">
+                    <label for="tadv">Advance payment (%)</label>
+                    <input type="number" id="tadv" value="25">
+                    <div class="form-hint">Players pay this share to confirm a booking.</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <span class="label">Facilities</span>
+                <div class="checkbox-group">
+                    <label class="checkbox"><input type="checkbox" checked> Parking</label>
+                    <label class="checkbox"><input type="checkbox" checked> Floodlights</label>
+                    <label class="checkbox"><input type="checkbox"> Changing rooms</label>
+                    <label class="checkbox"><input type="checkbox"> Cafe</label>
+                    <label class="checkbox"><input type="checkbox"> Prayer room</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="tphoto">Photo</label>
+                <input type="file" id="tphoto" accept="image/*">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" type="button">Cancel</button>
+                <button class="btn btn-primary" type="button">Save turf</button>
+            </div>
+        </form>
+        <div class="classes"><span class="code">form</span><span class="code">form-group</span><span class="code">form-row</span><span class="code">required</span><span class="code">form-hint</span><span class="code">field-error</span><span class="code">is-invalid</span><span class="code">checkbox-group</span><span class="code">checkbox</span><span class="code">form-actions</span></div>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="section">
+        <h2>Dashboard numbers</h2>
+        <div class="grid grid-4">
+            <div class="stat stat-dark"><div class="stat-label">Revenue this month</div><div class="stat-value">48,600<small>BDT</small></div></div>
+            <div class="stat"><div class="stat-label">Bookings today</div><div class="stat-value">7</div></div>
+            <div class="stat"><div class="stat-label">Occupancy</div><div class="stat-value">68<small>%</small></div></div>
+            <div class="stat"><div class="stat-label">Cancellation rate</div><div class="stat-value">6<small>%</small></div></div>
+        </div>
+        <div class="classes"><span class="code">stat</span><span class="code">stat-dark</span> (one per page)<span class="code">stat-label</span><span class="code">stat-value</span></div>
+    </section>
+
+    <!-- ============ BOOKING ============ -->
+    <section class="section">
+        <h2>Booking</h2>
+        <div class="panel stack">
+            <div class="flex flex-between">
+                <h3 class="mb-0">Court 1, Saturday 12 December</h3>
+                <div class="countdown">Time left to pay <strong>04:32</strong></div>
+            </div>
+            <div class="slots">
+                <span class="slot slot-taken">16:00</span>
+                <span class="slot slot-free">17:00</span>
+                <span class="slot slot-selected">18:00</span>
+                <span class="slot slot-taken">19:00</span>
+                <span class="slot slot-taken">20:00</span>
+                <span class="slot slot-free">21:00</span>
+                <span class="slot slot-free">22:00</span>
+            </div>
+        </div>
+        <div class="classes"><span class="code">panel</span><span class="code">countdown</span><span class="code">slots</span><span class="code">slot slot-free</span><span class="code">slot slot-selected</span><span class="code">slot slot-taken</span></div>
+    </section>
+
+    <!-- ============ EMPTY STATE ============ -->
+    <section class="section">
+        <h2>Empty list</h2>
+        <div class="empty-state">
+            <h3>No open matches yet</h3>
+            <p>Need more players? Turn one of your confirmed bookings into an open match.</p>
+            <a class="btn btn-primary" href="#">Open a match</a>
+        </div>
+        <div class="classes"><span class="code">empty-state</span></div>
+    </section>
+
+</div>
+</main>
+
+<!-- ============ FOOTER (copy into every page) ============ -->
+<footer class="footer">
+    <div class="container">TurfMate, database course project</div>
+</footer>
+
+</body>
+</html>
