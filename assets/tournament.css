@@ -1,0 +1,86 @@
+/* Tournament pages (Person D). Loaded with $extra_css = 'tournament.css';
+   Uses only the shared variables from style.css. */
+
+/* ---------- places bar: how full a tournament is ---------- */
+.places { margin: var(--space-4) 0 var(--space-2); }
+
+.places-bar {
+    height: 8px;
+    border-radius: var(--r-pill);
+    background: var(--neutral-bg);
+    overflow: hidden;
+}
+.places-bar span {
+    display: block;
+    height: 100%;
+    min-width: 4px;
+    border-radius: inherit;
+    background: var(--turf);
+}
+
+.places-text { margin-top: 6px; font-size: 0.9rem; color: var(--ink-soft); }
+.places-text strong { color: var(--ink); font-size: 1rem; }
+
+.places-lg .places-bar { height: 12px; }
+.places-lg .places-text { font-size: 1rem; }
+
+/* ---------- details page ---------- */
+.tournament-stats { margin: var(--space-5) 0 var(--space-6); }
+.how-it-works { max-width: 760px; }
+.places-lg { margin: 0 0 var(--space-5); max-width: 760px; }
+
+/* ---------- facts list on the details page ---------- */
+.facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-2) var(--space-5);
+    margin: var(--space-5) 0 0;
+}
+.facts dt { font-weight: 600; color: var(--ink-soft); }
+.facts dd { margin: 0; }
+
+/* ---------- create form ---------- */
+.form .form-section {
+    font-size: 1.15rem;
+    margin: var(--space-6) 0 var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+}
+.form .form-section:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+
+.form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* league / knockout picker */
+.format-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+}
+.format-option {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    margin: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--surface);
+    cursor: pointer;
+    font-weight: 400;
+}
+.format-option:hover { border-color: var(--turf); }
+.format-option input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--turf); flex: none; }
+.format-option strong { display: block; font-size: 1rem; }
+.format-option small { display: block; color: var(--ink-soft); font-size: 0.86rem; margin-top: 2px; }
+.format-option:has(input:checked) {
+    background: var(--turf-tint);
+    border-color: var(--turf);
+    box-shadow: inset 0 0 0 1px var(--turf);
+}
+.format-option:has(input:focus-visible) { outline: 3px solid var(--floodlight); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+    .form-row-3, .format-choice { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; gap: 2px; }
+    .facts dd { margin-bottom: var(--space-3); }
+}
