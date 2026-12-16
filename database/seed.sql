@@ -21,13 +21,26 @@ INSERT INTO user (user_id, first_name, last_name, email, phone, password_hash) V
 (11, 'Mahmud',  'Alam',      'mahmud@example.com',  '01711000011', '$2y$12$e4KanXB6bpiQHutBN/88gOx.Y3cr/tlBBlQntp7y3/Ou8dXAnBcOq'),
 (12, 'Farhana', 'Begum',     'farhana@example.com', '01711000012', '$2y$12$kbRSxI2dIX4E4D5Wa1hyReFb6KFvRViDvBguU7aJHT9axZ0NZneBK'),
 (13, 'Jamal',   'Sikder',    'jamal@example.com',   '01711000013', '$2y$12$UW16F/xVfTCt.dXV2qtaFOHS9gnCdtUS3YQHu8RMlkiHPH14kjRCG'),
-(14, 'Nusrat',  'Jahan',     'nusrat@example.com',  '01711000014', '$2y$12$Vwd4TuWnGSjSKt.UcmHG/uvmf6yhUdZBdUDO1QEK4SEQsx9UySJM2');
+(14, 'Nusrat',  'Jahan',     'nusrat@example.com',  '01711000014', '$2y$12$Vwd4TuWnGSjSKt.UcmHG/uvmf6yhUdZBdUDO1QEK4SEQsx9UySJM2'),
+(15, 'Tasnim', 'Haque', 'tasnim@example.com', '01711000015', '$2y$12$NPszYRAJp9E/DfUxCS0aDeTxCaQiOpgZVm54W/aGkcw0KvYohNSHi'),
+(16, 'Rakib', 'Hasan', 'rakib@example.com', '01711000016', '$2y$12$vogRqiGYy0hZk6Ue0Lc4v.pUFUyIgfaBvNaaid2wvYt3wLbkDA7Zi'),
+(17, 'Mehedi', 'Islam', 'mehedi@example.com', '01711000017', '$2y$12$lRDfflDaFsiVRiAqv0HmEu2HYc.62jwSXshNaZSjoegnHrlHSqxZW'),
+(18, 'Shafin', 'Ahmed', 'shafin@example.com', '01711000018', '$2y$12$3X2NoP3H3HsmzJAiKmp8UeClqG9aC5.9tJ3iyjUDUNOmM9DgOvqXK'),
+(19, 'Ayon', 'Saha', 'ayon@example.com', '01711000019', '$2y$12$P7Tqkv2J1KAaZO11Cg0VoeCO.OxJ4bXoEQIZClJSnNl3lVDJOa7aO'),
+(20, 'Zahid', 'Hossain', 'zahid@example.com', '01711000020', '$2y$12$q3lFhgXyK/muM1k6Dfftr.BXpLh6Wqk2he6tKiXDkG76dsEqQJWZG'),
+(21, 'Nafis', 'Rahman', 'nafis@example.com', '01711000021', '$2y$12$s1uF6OGOxX0v9E0SwM9GdO45KVdvE0G/lj9uNd20rj/CXDMBZxUzG'),
+(22, 'Rifat', 'Karim', 'rifat@example.com', '01711000022', '$2y$12$.K4V39s2gOCYW83bAITSluystvuokKcTWgNobletWq2lcnHymUO8q'),
+(23, 'Sakib', 'Mollah', 'sakib@example.com', '01711000023', '$2y$12$a8Hf3xTrIgZd6SibuaJmt.rLxgSldZs7uaHHwYVaanDef8FSKuEH6'),
+(24, 'Tahsin', 'Ali', 'tahsin@example.com', '01711000024', '$2y$12$tWme4e3E6.lXYu6TEglYHu4kPkae0UeBiGr9n/siU1sl2eFvN/lou');
 
+-- players 15-24 were added so teams have realistic squad sizes (5-a-side football, 11-a-side cricket)
 -- overlapping roles: Mahmud (11) is an owner and a player; Nusrat (14) is an organiser and a player
 INSERT INTO player (user_id, skill_level) VALUES
 (1, 'ADVANCED'), (2, 'INTERMEDIATE'), (3, 'INTERMEDIATE'), (4, 'ADVANCED'),
 (5, 'INTERMEDIATE'), (6, 'BEGINNER'), (7, 'ADVANCED'), (8, 'INTERMEDIATE'),
-(9, 'BEGINNER'), (10, 'INTERMEDIATE'), (11, 'INTERMEDIATE'), (14, 'BEGINNER');
+(9, 'BEGINNER'), (10, 'INTERMEDIATE'), (11, 'INTERMEDIATE'), (14, 'BEGINNER'),
+(15, 'INTERMEDIATE'), (16, 'BEGINNER'), (17, 'ADVANCED'), (18, 'INTERMEDIATE'), (19, 'BEGINNER'),
+(20, 'ADVANCED'), (21, 'INTERMEDIATE'), (22, 'BEGINNER'), (23, 'INTERMEDIATE'), (24, 'BEGINNER');
 
 INSERT INTO turf_owner (user_id, business_name) VALUES
 (11, 'Alam Sports Ltd.'),
@@ -108,13 +121,25 @@ INSERT INTO team (team_id, team_name, captain_id) VALUES
 (1, 'Dhanmondi Dynamos',  1),
 (2, 'Mirpur Mavericks',   4),
 (3, 'Uttara United',      7),
-(4, 'Gulshan Gladiators', 10);
+(4, 'Gulshan Gladiators', 10),
+-- cricket teams
+(5, 'Dhanmondi Cricket Club', 2),
+(6, 'Uttara Royals',          20),
+(7, 'Mirpur Tigers',          5);   -- only 8 players: too few for an 11-a-side tournament
 
+-- football teams: 5 players each, nobody plays for two of them
+-- cricket teams: 5 and 6 have 11 players each; 7 has only 8 (to show the team size rule)
 INSERT INTO team_member (team_id, player_id, joined_on) VALUES
-(1, 1, '2026-10-01'), (1, 2, '2026-10-02'), (1, 3, '2026-10-05'),
-(2, 4, '2026-10-03'), (2, 5, '2026-10-03'), (2, 6, '2026-10-10'),
-(3, 7, '2026-09-20'), (3, 8, '2026-09-21'), (3, 9, '2026-09-25'),
-(4, 10, '2026-10-12'), (4, 11, '2026-10-12'), (4, 14, '2026-10-15');
+(1, 1, '2026-10-01'), (1, 2, '2026-10-02'), (1, 3, '2026-10-05'), (1, 15, '2026-10-06'), (1, 16, '2026-10-06'),
+(2, 4, '2026-10-03'), (2, 5, '2026-10-03'), (2, 6, '2026-10-10'), (2, 17, '2026-10-11'), (2, 18, '2026-10-11'),
+(3, 7, '2026-09-20'), (3, 8, '2026-09-21'), (3, 9, '2026-09-25'), (3, 19, '2026-09-26'), (3, 20, '2026-09-26'),
+(4, 10, '2026-10-12'), (4, 11, '2026-10-12'), (4, 14, '2026-10-15'), (4, 21, '2026-10-16'), (4, 22, '2026-10-16'),
+(5, 2, '2026-11-01'), (5, 1, '2026-11-01'), (5, 3, '2026-11-01'), (5, 4, '2026-11-02'), (5, 5, '2026-11-02'), (5, 6, '2026-11-02'),
+(5, 7, '2026-11-03'), (5, 8, '2026-11-03'), (5, 9, '2026-11-03'), (5, 10, '2026-11-04'), (5, 11, '2026-11-04'),
+(6, 20, '2026-11-05'), (6, 14, '2026-11-05'), (6, 15, '2026-11-05'), (6, 16, '2026-11-05'), (6, 17, '2026-11-06'), (6, 18, '2026-11-06'),
+(6, 19, '2026-11-06'), (6, 21, '2026-11-07'), (6, 22, '2026-11-07'), (6, 23, '2026-11-07'), (6, 24, '2026-11-07'),
+(7, 5, '2026-11-10'), (7, 3, '2026-11-10'), (7, 4, '2026-11-10'), (7, 6, '2026-11-11'), (7, 9, '2026-11-11'), (7, 10, '2026-11-11'),
+(7, 23, '2026-11-12'), (7, 24, '2026-11-12');
 
 -- ---------- matchmaking ----------
 INSERT INTO match_post (match_id, total_players, players_needed, skill_required, min_reliability, status, team_id, booking_id) VALUES
@@ -141,8 +166,10 @@ INSERT INTO player_review (rater_id, ratee_id, match_id, punctuality, teamwork, 
 
 -- ---------- tournaments ----------
 INSERT INTO tournament (tournament_id, t_name, format, sport, entry_fee, reg_deadline, max_teams, min_team_size, max_team_size, start_date, end_date, organiser_id) VALUES
-(1, 'Winter Futsal Cup 2026', 'LEAGUE',   'Football', 3000, '2026-11-25', 6, 3, 8,  '2026-12-01', '2026-12-20', 13),
-(2, 'New Year Knockout',      'KNOCKOUT', 'Football', 2000, '2026-12-25', 8, 3, 10, '2027-01-02', '2027-01-03', 14);
+-- 5-a-side football: 5 on the pitch + up to 3 subs (8) or 5 subs (10); 11-a-side cricket: 11 + up to 4 subs
+(1, 'Winter Futsal Cup 2026', 'LEAGUE',   'Football', 3000, '2026-11-25', 6, 5, 8,  '2026-12-01', '2026-12-20', 13),
+(2, 'New Year Knockout',      'KNOCKOUT', 'Football', 2000, '2026-12-25', 8, 5, 10, '2027-01-02', '2027-01-03', 14),
+(3, 'Dhaka Winter Cricket League', 'LEAGUE', 'Cricket', 4000, '2027-01-10', 4, 11, 15, '2027-01-15', '2027-01-25', 13);
 
 INSERT INTO registration (team_id, tournament_id, reg_status, reg_date, fee_paid) VALUES
 (1, 1, 'APPROVED', '2026-11-18', TRUE),
@@ -150,7 +177,10 @@ INSERT INTO registration (team_id, tournament_id, reg_status, reg_date, fee_paid
 (3, 1, 'APPROVED', '2026-11-20', TRUE),
 (4, 1, 'APPROVED', '2026-11-22', TRUE),
 (3, 2, 'APPROVED', '2026-12-02', TRUE),
-(1, 2, 'PENDING',  '2026-12-04', FALSE);
+(1, 2, 'PENDING',  '2026-12-04', TRUE),
+(2, 2, 'PENDING',  '2026-12-06', TRUE),
+(5, 3, 'APPROVED', '2026-12-08', TRUE),
+(6, 3, 'PENDING',  '2026-12-09', TRUE);
 
 -- league: every team plays every other team once
 INSERT INTO fixture (tournament_id, match_no, round, team_a_goals, team_b_goals, team_a_id, team_b_id, booking_id) VALUES
