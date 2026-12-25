@@ -1,6 +1,6 @@
 <?php
-/* Feature 10 (Person D): the organiser's own tournaments. Approving teams (feature 11)
-   and fixtures (feature 12) will link from here. */
+/* Features 10 and 11 (Person D): the organiser's own tournaments, with links to approve
+   team registrations (feature 11). Fixtures and scores (feature 12) link from here too. */
 if (session_status() === PHP_SESSION_NONE) session_start();
 require __DIR__ . '/includes/tournament_functions.php';
 
@@ -76,6 +76,8 @@ include __DIR__ . '/includes/header.php';
                                 <?php endif; ?>
                             </td>
                             <td class="actions">
+                                <a class="btn btn-<?= $t['pending_count'] > 0 ? 'primary' : 'secondary' ?> btn-sm" href="tournament_registrations.php?id=<?= (int) $t['tournament_id'] ?>">Registrations</a>
+                                <a class="btn btn-secondary btn-sm" href="manage_fixtures.php?id=<?= (int) $t['tournament_id'] ?>">Fixtures</a>
                                 <a class="btn btn-secondary btn-sm" href="tournament.php?id=<?= (int) $t['tournament_id'] ?>">View</a>
                             </td>
                         </tr>

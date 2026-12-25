@@ -1,7 +1,8 @@
 <?php
-/* Feature 10 (Person D): one tournament's details. Open as tournament.php?id=1 */
+/* Feature 10 (Person D): one tournament's details. Open as tournament.php?id=1
+   Links to register_team.php (feature 11) and standings.php (feature 12). */
 if (session_status() === PHP_SESSION_NONE) session_start();
-require __DIR__ . '/includes/tournament_functions.php';
+require __DIR__ . '/includes/fixture_functions.php';
 
 $id = (int) ($_GET['id'] ?? 0);
 $t  = $id > 0 ? get_tournament($id) : null;
@@ -16,6 +17,7 @@ $status = tournament_status($t);
 $teams  = get_approved_teams($id);
 $closes = days_until($t['reg_deadline']);
 $taken  = $t['max_teams'] - $t['places_left'];
+$fixture_count = count_fixtures($id)['total'];
 
 $format_rules = [
     'LEAGUE'   => 'Every team plays every other team once. A win is worth 3 points and a draw 1. The team with the most points wins.',
@@ -46,7 +48,7 @@ include __DIR__ . '/includes/header.php';
         <?php if ($status['can_register']): ?>
             <!-- register_team.php is feature 11 -->
             <a class="btn btn-accent" href="register_team.php?id=<?= (int) $t['tournament_id'] ?>">Register your team</a>
-        <?php elseif (in_array($status['key'], ['in_progress', 'finished'], true)): ?>
+        <?php elseif ($fixture_count > 0 || in_array($status['key'], ['in_progress', 'finished'], true)): ?>
             <!-- standings.php is feature 12 -->
             <a class="btn btn-primary" href="standings.php?id=<?= (int) $t['tournament_id'] ?>">Fixtures and standings</a>
         <?php endif; ?>
