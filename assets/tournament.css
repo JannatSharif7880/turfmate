@@ -84,3 +84,107 @@
     .facts { grid-template-columns: 1fr; gap: 2px; }
     .facts dd { margin-bottom: var(--space-3); }
 }
+
+/* ---------- feature 11: teams and registration ---------- */
+.inline-form { display: flex; gap: var(--space-3); }
+.inline-form input { flex: 1; min-width: 0; }
+
+.create-team { margin-bottom: var(--space-6); max-width: 760px; }
+.create-team .form-group { margin-bottom: 0; }
+
+.team-panel { margin-bottom: var(--space-6); }
+.team-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+.team-head h2 { margin: 0 0 2px; }
+.team-head p  { margin: 0; }
+
+.add-member { margin: var(--space-4) 0 0; max-width: 520px; }
+.add-member label { display: block; font-weight: 600; margin-bottom: var(--space-2); }
+
+.team-subhead { font-size: 1rem; margin: var(--space-5) 0 var(--space-3); }
+
+.reg-list { list-style: none; margin: 0; padding: 0; }
+.reg-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--line);
+}
+.reg-list li .badge { margin-left: auto; }
+
+.team-choice { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+.format-option.is-disabled { cursor: not-allowed; opacity: .7; background: var(--neutral-bg); }
+.format-option.is-disabled:hover { border-color: var(--line); }
+.choice-problem { color: var(--danger, #B42318) !important; }
+
+.decision { display: flex; gap: var(--space-2); justify-content: flex-end; }
+.text-danger { color: var(--danger, #B42318); }
+
+@media (max-width: 760px) {
+    .inline-form { flex-direction: column; }
+    .team-head { flex-direction: column; }
+    .reg-list li .badge { margin-left: 0; }
+}
+
+/* ---------- feature 12: fixtures, results and standings ---------- */
+.round-title { font-size: 1.05rem; margin: var(--space-5) 0 var(--space-3); }
+
+.fixtures td { vertical-align: middle; }
+.fixtures .when  { width: 170px; }
+.fixtures .team  { font-weight: 600; }
+.fixtures .team-a { text-align: right; }
+.fixtures .winner { color: var(--turf); }
+.fixtures .score {
+    width: 110px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.fixtures .score span { font-weight: 400; font-size: .85rem; color: var(--ink-soft); margin: 0 4px; }
+.fixtures .venue { width: 200px; }
+
+.standings td, .standings th { font-variant-numeric: tabular-nums; }
+.standings .top-rank td { background: var(--turf-tint); }
+
+.champion {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-6);
+    margin-bottom: var(--space-6);
+    border-radius: var(--r);
+    background: var(--turf-deep);
+    color: var(--chalk);
+}
+.champion-label { color: var(--floodlight); font-weight: 700; }
+.champion strong { font-size: 1.6rem; }
+
+.chips { flex-wrap: wrap; gap: var(--space-2); }
+
+.score-form { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin: 0; }
+.score-form .team { flex: 1; min-width: 120px; font-weight: 600; }
+.score-form .team-a { text-align: right; }
+.score-form input[type=number] { width: 72px; text-align: center; margin: 0; }
+
+.schedule-grid { align-items: start; }
+.preview-round { margin: var(--space-3) 0 var(--space-2); }
+.preview-list { margin: 0 0 var(--space-3); padding-left: 1.2em; }
+.preview-list li { margin-bottom: 4px; }
+
+.clear-form { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-5); }
+
+@media (max-width: 760px) {
+    .fixtures .when, .fixtures .venue { width: auto; }
+    .fixtures .venue { display: none; }
+    .score-form .team { min-width: 0; flex-basis: 100%; text-align: left; }
+    .score-form .team-a { text-align: left; }
+}
