@@ -9,7 +9,7 @@
        include __DIR__ . '/includes/header.php';
        ?>
 
-   active_page values: find, matches, tournaments, bookings,
+   active_page values: find, matches, tournaments, bookings, teams,
                        my_turfs, dashboard, my_tournaments, profile
 
    Login (Person B) must fill these session values after a user logs in:
@@ -56,6 +56,7 @@ $links = [
     ['matches',        'Open matches',    'open_matches.php',    !$logged_in || $is_player],
     ['tournaments',    'Tournaments',     'tournaments.php',     true],
     ['bookings',       'My bookings',     'my_bookings.php',     $logged_in && $is_player],
+    ['teams',          'My teams',        'my_teams.php',        $logged_in && $is_player],
     ['my_turfs',       'My turfs',        'my_turfs.php',        $logged_in && $is_owner],
     ['dashboard',      'Dashboard',       'owner_dashboard.php', $logged_in && $is_owner],
     ['my_tournaments', 'My tournaments',  'my_tournaments.php',  $logged_in && $is_organiser],
