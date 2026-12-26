@@ -2,6 +2,8 @@
 -- TurfMate sample data (MySQL 8.0+)
 -- Run after schema.sql and views.sql. Gives every feature something to show.
 -- Every sample user's password is: turfmate123 (stored as a bcrypt hash).
+-- Dates are set for a demo between 26 Dec 2026 and early Jan 2027: New Year Knockout is open for
+-- registration, the Winter Futsal Cup is in progress, and the cricket league is ready for fixtures.
 -- =====================================================================
 
 USE turfmate;
@@ -83,8 +85,8 @@ INSERT INTO booking (booking_id, date, start_time, end_time, status, hold_expire
 -- player bookings
 (1,  '2026-11-28', '19:00', '20:00', 'COMPLETED', NULL,                  2200, 1, 1, 1),
 (2,  '2026-11-30', '18:00', '19:30', 'COMPLETED', NULL,                  2700, 2, 1, 4),
-(3,  '2026-12-12', '20:00', '21:00', 'CONFIRMED', NULL,                  2200, 1, 1, 2),
-(4,  '2026-12-10', '17:00', '18:00', 'CONFIRMED', NULL,                  1800, 3, 1, 5),
+(3,  '2027-01-01', '20:00', '21:00', 'CONFIRMED', NULL,                  2200, 1, 1, 2),
+(4,  '2026-12-31', '17:00', '18:00', 'CONFIRMED', NULL,                  1800, 3, 1, 5),
 (5,  '2026-12-10', '08:00', '10:00', 'CANCELLED', NULL,                  2400, 1, 2, 6),
 (6,  '2026-12-11', '19:00', '20:00', 'EXPIRED',   '2026-12-04 19:05:00', 1800, 2, 1, 7),
 -- tournament fixture bookings (no player)
@@ -92,12 +94,12 @@ INSERT INTO booking (booking_id, date, start_time, end_time, status, hold_expire
 (8,  '2026-12-01', '16:00', '17:00', 'COMPLETED', NULL,                  1500, 3, 2, NULL),
 (9,  '2026-12-04', '16:00', '17:00', 'COMPLETED', NULL,                  1500, 3, 1, NULL),
 (10, '2026-12-04', '16:00', '17:00', 'COMPLETED', NULL,                  1500, 3, 2, NULL),
-(11, '2026-12-08', '16:00', '17:00', 'CONFIRMED', NULL,                  1500, 3, 1, NULL),
-(12, '2026-12-08', '16:00', '17:00', 'CONFIRMED', NULL,                  1500, 3, 2, NULL);
+(11, '2026-12-29', '16:00', '17:00', 'CONFIRMED', NULL,                  1500, 3, 1, NULL),
+(12, '2026-12-29', '16:00', '17:00', 'CONFIRMED', NULL,                  1500, 3, 2, NULL);
 
 INSERT INTO maintenance (turf_id, court_no, block_start, block_end, reason) VALUES
-(3, 2, '2026-12-15 08:00:00', '2026-12-15 14:00:00', 'Turf surface repair'),
-(1, 2, '2026-12-20 06:00:00', '2026-12-20 12:00:00', 'Net replacement');
+(3, 2, '2027-01-02 08:00:00', '2027-01-02 14:00:00', 'Turf surface repair'),
+(1, 2, '2027-01-03 06:00:00', '2027-01-03 12:00:00', 'Net replacement');
 
 INSERT INTO payment (payment_id, amount, type, method, paid_at, booking_id) VALUES
 (1, 550,  'ADVANCE', 'bKash', '2026-11-25 14:10:00', 1),
@@ -167,9 +169,9 @@ INSERT INTO player_review (rater_id, ratee_id, match_id, punctuality, teamwork, 
 -- ---------- tournaments ----------
 INSERT INTO tournament (tournament_id, t_name, format, sport, entry_fee, reg_deadline, max_teams, min_team_size, max_team_size, start_date, end_date, organiser_id) VALUES
 -- 5-a-side football: 5 on the pitch + up to 3 subs (8) or 5 subs (10); 11-a-side cricket: 11 + up to 4 subs
-(1, 'Winter Futsal Cup 2026', 'LEAGUE',   'Football', 3000, '2026-11-25', 6, 5, 8,  '2026-12-01', '2026-12-20', 13),
-(2, 'New Year Knockout',      'KNOCKOUT', 'Football', 2000, '2026-12-25', 8, 5, 10, '2027-01-02', '2027-01-03', 14),
-(3, 'Dhaka Winter Cricket League', 'LEAGUE', 'Cricket', 4000, '2027-01-10', 4, 11, 15, '2027-01-15', '2027-01-25', 13);
+(1, 'Winter Futsal Cup 2026', 'LEAGUE',   'Football', 3000, '2026-11-25', 6, 5, 8,  '2026-12-01', '2027-01-10', 13),
+(2, 'New Year Knockout',      'KNOCKOUT', 'Football', 2000, '2027-01-05', 8, 5, 10, '2027-01-08', '2027-01-09', 14),
+(3, 'Dhaka Winter Cricket League', 'LEAGUE', 'Cricket', 4000, '2026-12-24', 4, 11, 15, '2027-01-04', '2027-01-20', 13);
 
 INSERT INTO registration (team_id, tournament_id, reg_status, reg_date, fee_paid) VALUES
 (1, 1, 'APPROVED', '2026-11-18', TRUE),
@@ -180,7 +182,7 @@ INSERT INTO registration (team_id, tournament_id, reg_status, reg_date, fee_paid
 (1, 2, 'PENDING',  '2026-12-04', TRUE),
 (2, 2, 'PENDING',  '2026-12-06', TRUE),
 (5, 3, 'APPROVED', '2026-12-08', TRUE),
-(6, 3, 'PENDING',  '2026-12-09', TRUE);
+(6, 3, 'APPROVED', '2026-12-09', TRUE);
 
 -- league: every team plays every other team once
 INSERT INTO fixture (tournament_id, match_no, round, team_a_goals, team_b_goals, team_a_id, team_b_id, booking_id) VALUES
