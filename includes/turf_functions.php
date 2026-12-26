@@ -147,3 +147,122 @@ function upload_turf_photo(array $photo, ?string &$error = null): ?string {
 
     return 'uploads/turfs/'. $photo_name;
 }
+
+
+
+/** Add a new turf for an owner. */
+function add_owner_turf(
+    mysqli $conn,
+    string $turf_name,
+    string $road,
+    string $area,
+    string $city,
+    float $advance_pct,
+    ?string $photo,
+    int $has_parking,
+    int $has_floodlights,
+    int $has_changing_rooms,
+    int $has_cafe,
+    int $has_prayer_room,
+    int $owner_id
+): bool {
+
+    $stmt = $conn->prepare(
+        "INSERT INTO turf
+        (
+            turf_name, road, area, city, advance_pct, photo,
+            has_parking, has_floodlights, has_changing_rooms,
+            has_cafe, has_prayer_room, owner_id
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    );
+
+    if ($stmt === false) {
+        return false;
+    }
+
+    $stmt->bind_param(
+        'ssssdsiiiiii',
+        $turf_name,
+        $road,
+        $area,
+        $city,
+        $advance_pct,
+        $photo,
+        $has_parking,
+        $has_floodlights,
+        $has_changing_rooms,
+        $has_cafe,
+        $has_prayer_room,
+        $owner_id
+    );
+
+    $success = $stmt->execute();
+
+    $stmt->close();
+
+    return $success;
+}
+
+/** Update a turf belonging to a particular owner. */
+function update_owner_turf(
+    mysqli $conn,
+    int $turf_id,
+    int $owner_id,
+    string $turf_name,
+    string $road,
+    string $area,
+    string $city,
+    float $advance_pct,
+    ?string $photo,
+    int $has_parking,
+    int $has_floodlights,
+    int $has_changing_rooms,
+    int $has_cafe,
+    int $has_prayer_room
+): bool {
+
+    $stmt = $conn->prepare(
+        "UPDATE turf
+         SET turf_name = ?,
+             road = ?,
+             area = ?,
+             city = ?,
+             advance_pct = ?,
+             photo = COALESCE(?, photo),
+             has_parking = ?,
+             has_floodlights = ?,
+             has_changing_rooms = ?,
+             has_cafe = ?,
+             has_prayer_room = ?
+         WHERE turf_id = ? AND owner_id = ?"
+    );
+
+    
+    if ($stmt===false) {
+        return false;
+    }
+
+    $stmt->bind_param(
+        'ssssdsiiiiiii',
+        $turf_name,
+        $road,
+        $area,
+        $city,
+        $advance_pct,
+        $photo,
+        $has_parking,
+        $has_floodlights,
+        $has_changing_rooms,
+        $has_cafe,
+        $has_prayer_room,
+        $turf_id,
+        $owner_id
+    );
+
+    $success= $stmt->execute();
+    $stmt->close();
+
+    return $success;
+}
+
