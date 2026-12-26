@@ -31,6 +31,33 @@ SELECT mp.match_id,
 FROM match_post mp
 JOIN booking b ON b.booking_id = mp.booking_id;
 
+-- Matches players can still join or be waitlisted for (feature 7):
+-- on a confirmed booking that has not started yet. spots_left = players_needed - accepted players
+CREATE OR REPLACE VIEW v_available_matches AS
+SELECT mp.match_id,
+       mp.status,
+       c.sport,
+       t.turf_name,
+       t.area,
+       b.date,
+       b.start_time,
+       b.end_time,
+       mp.skill_required,
+       mp.min_reliability,
+       mc.cost_per_player,
+       mp.players_needed,
+       mp.players_needed - (SELECT COUNT(*)
+                            FROM match_join mj
+                            WHERE mj.match_id = mp.match_id AND mj.req_status = 'ACCEPTED') AS spots_left
+FROM match_post mp
+JOIN booking b       ON b.booking_id = mp.booking_id
+JOIN court c         ON c.turf_id = b.turf_id AND c.court_no = b.court_no
+JOIN turf t          ON t.turf_id = b.turf_id
+JOIN v_match_cost mc ON mc.match_id = mp.match_id
+WHERE mp.status IN ('OPEN', 'FULL')
+  AND b.status = 'CONFIRMED'
+  AND TIMESTAMP(b.date, b.start_time) > NOW();
+
 -- Tournament.places_left = max_teams - approved registrations
 CREATE OR REPLACE VIEW v_tournament_places AS
 SELECT t.tournament_id,

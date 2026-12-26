@@ -369,4 +369,22 @@ BEGIN
     END IF;
 END$$
 
+-- Accepting the player who takes the last place closes the match (feature 8).
+-- The waitlist is promoted by the app: a trigger on match_join may not update match_join itself.
+CREATE TRIGGER match_auto_close
+AFTER UPDATE ON match_join
+FOR EACH ROW
+BEGIN
+    IF NEW.req_status = 'ACCEPTED' AND OLD.req_status <> 'ACCEPTED' THEN
+        UPDATE match_post
+        SET status = 'FULL'
+        WHERE match_id = NEW.match_id
+          AND status = 'OPEN'
+          AND players_needed <= (SELECT COUNT(*)
+                                 FROM match_join mj
+                                 WHERE mj.match_id = NEW.match_id
+                                   AND mj.req_status = 'ACCEPTED');
+    END IF;
+END$$
+
 DELIMITER ;

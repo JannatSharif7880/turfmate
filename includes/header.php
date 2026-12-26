@@ -9,7 +9,7 @@
        include __DIR__ . '/includes/header.php';
        ?>
 
-   active_page values: find, matches, tournaments, bookings, teams,
+   active_page values: find, matches, open_match, tournaments, bookings, teams,
                        my_turfs, dashboard, my_tournaments, profile
 
    Login (Person B) must fill these session values after a user logs in:
@@ -53,10 +53,12 @@ $initials = strtoupper(substr($first, 0, 1) . substr($last, 0, 1));
 /* navbar links: [key, label, file, who can see it] */
 $links = [
     ['find',           'Find a turf',     'find_turf.php',       true],
-    ['matches',        'Open matches',    'open_matches.php',    !$logged_in || $is_player],
-    ['tournaments',    'Tournaments',     'tournaments.php',     true],
+    ['matches',        'Look for match',  'open_matches.php',    !$logged_in || $is_player],
+    ['open_match',     'Open match',      'create_match.php',    $logged_in && $is_player],
     ['bookings',       'My bookings',     'my_bookings.php',     $logged_in && $is_player],
     ['teams',          'My teams',        'my_teams.php',        $logged_in && $is_player],
+    ['profile',        'My profile',      'profile.php',         $logged_in && $is_player],
+    ['tournaments',    'Tournaments',     'tournaments.php',     true],
     ['my_turfs',       'My turfs',        'my_turfs.php',        $logged_in && $is_owner],
     ['dashboard',      'Dashboard',       'owner_dashboard.php', $logged_in && $is_owner],
     ['my_tournaments', 'My tournaments',  'my_tournaments.php',  $logged_in && $is_organiser],
@@ -79,7 +81,8 @@ unset($_SESSION['flash']);
 <body>
 
 <nav class="navbar">
-    <div class="container">
+    <?php /* people with several roles have more links, so their menu gets more width */ ?>
+    <div class="container"<?= count(array_filter(array_column($links, 3))) > 7 ? ' style="max-width: 1360px"' : '' ?>>
         <a class="navbar-brand" href="<?= BASE_URL ?>/index.php">TurfMate</a>
 
         <ul class="navbar-links">
