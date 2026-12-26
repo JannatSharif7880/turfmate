@@ -2,53 +2,12 @@
 /* Feature 3 (Person A): my bookings, cancellation and refunds. */
 if (session_status() === PHP_SESSION_NONE) session_start();
 require_once __DIR__ . '/includes/auth_functions.php';
+require_once __DIR__ . '/includes/booking_functions.php';
 
 $player_id = require_player();
 
-// Refund policy: change the hours here if your team decides differently.
-const FULL_REFUND_HOURS = 24;   // this long or more before the start: 100%
-const HALF_REFUND_HOURS = 6;    // this long or more: 50%, otherwise 0%
-
-function q(string $sql, array $p = []): array {
-    global $conn;
-    $s = $conn->prepare($sql);
-    $s->execute($p);
-    $r = $s->get_result();
-    return $r ? $r->fetch_all(MYSQLI_ASSOC) : [];
-}
-function refund_percent(int $minutes_left): int {
-    if ($minutes_left >= FULL_REFUND_HOURS * 60) return 100;
-    return $minutes_left >= HALF_REFUND_HOURS * 60 ? 50 : 0;
-}
-// Money paid so far for booking b (payments minus refunds)
-const PAID = "(SELECT COALESCE(SUM(IF(p.type = 'REFUND', -p.amount, p.amount)), 0) FROM payment p WHERE p.booking_id = b.booking_id)";
-
-function cancel_booking(mysqli $conn, int $player, int $id, string $shown): float {
-    $conn->begin_transaction();
-    try {
-        $b = q("SELECT b.status, TIMESTAMPDIFF(MINUTE, NOW(), TIMESTAMP(b.date, b.start_time)) AS mins, " . PAID . " AS paid
-                FROM booking b WHERE b.booking_id = ? AND b.player_id = ? FOR UPDATE", [$id, $player])[0] ?? null;
-        if (!$b || !in_array($b['status'], ['HELD', 'CONFIRMED'], true) || $b['mins'] <= 0)
-            throw new RuntimeException('This booking can no longer be cancelled.');
-        $refund = round($b['paid'] * refund_percent((int) $b['mins']) / 100, 2);
-        if (number_format($refund, 2, '.', '') !== $shown)
-            throw new RuntimeException('The refund amount has changed. Check it and cancel again.');
-        q("UPDATE booking SET status = 'CANCELLED' WHERE booking_id = ?", [$id]);
-        if ($refund > 0) {
-            q("INSERT INTO payment (amount, type, method, booking_id)
-               SELECT ?, 'REFUND', method, booking_id FROM payment
-               WHERE booking_id = ? AND type = 'ADVANCE' ORDER BY payment_id LIMIT 1", [$refund, $id]);
-        }
-        $conn->commit();
-        return $refund;
-    } catch (Throwable $ex) {
-        $conn->rollback();
-        throw $ex;
-    }
-}
-
 $_SESSION['csrf'] ??= bin2hex(random_bytes(16));
-q("UPDATE booking SET status = 'EXPIRED' WHERE status = 'HELD' AND hold_expires_at <= NOW()");
+expire_holds();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
@@ -64,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-$rows = q("SELECT b.booking_id, b.date, b.start_time, b.end_time, b.status, b.total_price, b.court_no,
+$rows = booking_query("SELECT b.booking_id, b.date, b.start_time, b.end_time, b.status, b.total_price, b.court_no,
                   t.turf_name, t.area, c.sport, d.duration_minutes,
                   TIMESTAMPDIFF(MINUTE, NOW(), TIMESTAMP(b.date, b.start_time)) AS mins,
                   TIMESTAMP(b.date, b.end_time) > NOW() AS not_over, " . PAID . " AS paid
