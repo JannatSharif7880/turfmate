@@ -1,39 +1,149 @@
 <?php
-/* Turf read queries used by view_turf.php. */
+/* Turf read and management queries. */
 require_once __DIR__ . '/db.php';
 
 /** One turf with its rating, or null if it does not exist. */
 function get_turf_details(mysqli $conn, int $turf_id): ?array {
-    $stmt = $conn->prepare(
-        "SELECT t.turf_id, t.turf_name, COALESCE(t.road, '') AS road, t.area, t.city,
-                t.has_parking, t.has_floodlights, t.has_changing_rooms, t.has_cafe, t.has_prayer_room,
+    $stmt= $conn->prepare(
+        "SELECT t.turf_id, t.turf_name, COALESCE(t.road, '') AS road,
+                t.area, t.city, t.advance_pct, t.photo,
+                t.has_parking, t.has_floodlights, t.has_changing_rooms,
+                t.has_cafe, t.has_prayer_room,
                 IF(v.rating_count > 0, v.avg_rating, NULL) AS avg_rating,
                 COALESCE(v.rating_count, 0) AS rating_count
          FROM turf t
          LEFT JOIN v_turf_avg_rating v ON v.turf_id = t.turf_id
          WHERE t.turf_id = ?"
     );
+
     $stmt->bind_param('i', $turf_id);
     $stmt->execute();
+
     return $stmt->get_result()->fetch_assoc() ?: null;
 }
 
+
 /** All courts of a turf. */
 function get_turf_courts(mysqli $conn, int $turf_id): array {
-    $stmt = $conn->prepare('SELECT court_no, sport, capacity FROM court WHERE turf_id = ? ORDER BY court_no');
+    $stmt= $conn->prepare(
+        'SELECT court_no, sport, capacity
+         FROM court
+         WHERE turf_id = ?
+         ORDER BY court_no'
+    );
+
     $stmt->bind_param('i', $turf_id);
     $stmt->execute();
+
     return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 }
 
+
 /** Price bands of one court, weekdays first. */
 function get_court_pricing(mysqli $conn, int $turf_id, int $court_no): array {
-    $stmt = $conn->prepare(
-        "SELECT day_type, band_start, band_end, rate FROM court_pricing
+
+    $stmt= $conn->prepare(
+        "SELECT day_type, band_start, band_end, rate
+         FROM court_pricing
          WHERE turf_id = ? AND court_no = ?
          ORDER BY FIELD(day_type, 'WEEKDAY', 'WEEKEND'), band_start"
     );
+
     $stmt->bind_param('ii', $turf_id, $court_no);
     $stmt->execute();
+
     return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+}
+
+
+/** All turfs belonging to one owner. */
+function get_owner_turfs(mysqli $conn, int $owner_id): array {
+
+    $stmt= $conn->prepare(
+        "SELECT turf_id, turf_name, road, area, city,
+                advance_pct, photo
+         FROM turf
+         WHERE owner_id = ?
+         ORDER BY turf_name"
+    );
+
+    $stmt->bind_param('i', $owner_id);
+    $stmt->execute();
+
+    return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+}
+
+
+/** One turf belonging to a particular owner. */
+function get_owner_turf(mysqli $conn, int $turf_id, int $owner_id): ?array {
+    $stmt= $conn->prepare(
+        "SELECT *
+         FROM turf
+         WHERE turf_id = ? AND owner_id = ?"
+    );
+
+    $stmt->bind_param('ii', $turf_id, $owner_id);
+    $stmt->execute();
+
+    return $stmt->get_result()->fetch_assoc() ?: null;
+}
+
+
+/** Upload a turf photo and return its relative path. */
+function upload_turf_photo(array $photo, ?string &$error = null): ?string {
+    if ($photo['error']===UPLOAD_ERR_NO_FILE) {
+        return null;
+    }
+
+    if ($photo['error']!==UPLOAD_ERR_OK) {
+        $error = 'There was a problem uploading the photo.';
+        return null;
+    }
+
+    if ($photo['size']> 5000000) {
+        $error= 'Photo size must be 5 MB or less.';
+        return null;
+    }
+
+    
+    $image_info= getimagesize($photo['tmp_name']);
+    if ($image_info===false) {
+        $error= 'Please upload a valid image.';
+        return null;
+    }
+
+    
+    $extension= '';
+    if ($image_info[2]===IMAGETYPE_JPEG) {
+        $extension= 'jpg';
+    }
+    
+    elseif ($image_info[2]===IMAGETYPE_PNG) {
+        $extension= 'png';
+    }
+    
+    elseif ($image_info[2]===IMAGETYPE_WEBP) {
+        $extension= 'webp';
+    }
+        
+    else {
+        $error= 'Only JPG, PNG and WEBP photos are allowed.';
+        return null;
+    }
+
+    $upload_folder= dirname(__DIR__) . '/uploads/turfs/';
+
+    if (!is_dir($upload_folder)) {
+        mkdir($upload_folder, 0755, true);
+    }
+
+    $photo_name= bin2hex(random_bytes(16)) . '.' . $extension;
+    $destination= $upload_folder . $photo_name;
+
+    if (!move_uploaded_file($photo['tmp_name'], $destination)) {
+        $error= 'Could not save the uploaded photo.';
+        return null;
+    }
+
+    return 'uploads/turfs/'. $photo_name;
 }
