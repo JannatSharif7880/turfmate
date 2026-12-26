@@ -303,3 +303,4 @@ function delete_owner_pricing(
 
     return $success;
 }
+
