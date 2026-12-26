@@ -1,6 +1,5 @@
 <?php
 /*
- * Tournament functions for feature 10 (Person D).
  *
  * The pages tournaments.php, tournament.php, create_tournament.php and
  * my_tournaments.php only call the functions in this file. All database
