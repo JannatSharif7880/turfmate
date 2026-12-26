@@ -266,3 +266,29 @@ function update_owner_turf(
     return $success;
 }
 
+
+
+/** Delete a turf belonging to the owner. */
+function delete_owner_turf(
+    mysqli $conn,
+    int $turf_id,
+    int $owner_id
+): bool {
+    $stmt= $conn->prepare(
+        "DELETE FROM turf
+         WHERE turf_id= ? AND owner_id= ?"
+    );
+
+    if ($stmt===false) {
+        return false;
+    }
+
+    $stmt->bind_param('ii', $turf_id, $owner_id);
+
+    $success= $stmt->execute();
+    $stmt->close();
+
+    return $success;
+}
+
+
